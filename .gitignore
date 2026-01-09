@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+inscription.db
+*.mdf
+*.ldf

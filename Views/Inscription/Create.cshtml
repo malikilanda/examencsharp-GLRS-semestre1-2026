@@ -1,0 +1,42 @@
+@model SCOLARITEWEB.Models.Inscription
+
+<h2>Nouvelle inscription</h2>
+
+<form method="post">
+    <label>Étudiant</label>
+    <select asp-for="EtudiantId">
+        @foreach (var e in ViewBag.Etudiants)
+        {
+            <option value="@e.Id">@e.Matricule - @e.Nom @e.Prenom</option>
+        }
+    </select>
+    <br />
+
+    <label>Classe</label>
+    <select asp-for="ClasseId">
+        @foreach (var c in ViewBag.Classes)
+        {
+            <option value="@c.Id">@c.Code</option>
+        }
+    </select>
+    <br />
+
+    <label>Année scolaire</label>
+    <select asp-for="AnneeScolaireId">
+        @foreach (var a in ViewBag.Annees)
+        {
+            <option value="@a.Id">@a.Code (@a.Statut)</option>
+        }
+    </select>
+    <br />
+
+    <label>Date</label>
+    <input asp-for="DateInscription" type="date" />
+    <br />
+
+    <label>Montant</label>
+    <input asp-for="Montant" />
+    <br /><br />
+
+    <button type="submit">Enregistrer</button>
+</form>
